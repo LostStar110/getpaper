@@ -2,10 +2,12 @@
 // Usage: t('Saved'), t('Moved to {name}', { name }), plural: t(n === 1 ? '{count} document' : '{count} documents', { count: n })
 // Same English text with different meanings: add a context after "@@", e.g. t('Archive@@action'); English shows "Archive".
 import it from './locales/it';
+import zh from './locales/zh';
 
-const DICTIONARIES = { it };
+const DICTIONARIES = { it, zh };
 export const LANGUAGES = [
   { value: 'en', label: 'English' },
+  { value: 'zh', label: '中文' },
   { value: 'it', label: 'Italiano' },
 ];
 

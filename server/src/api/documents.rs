@@ -454,6 +454,11 @@ pub fn replace_template_variables(text: &str, author: &str, language: Option<&st
         let time = format!("{:02}:{:02}", now.hour(), now.minute());
         let datetime = format!("{date} alle ore {time}");
         (date, time, datetime)
+    } else if language == Some("zh") {
+        let date = format!("{}年{}月{}日", now.year(), now.month(), now.day());
+        let time = format!("{:02}:{:02}", now.hour(), now.minute());
+        let datetime = format!("{date} {time}");
+        (date, time, datetime)
     } else {
         let date = now.format("%B %-d, %Y").to_string();
         let time = now.format("%-I:%M %p").to_string();

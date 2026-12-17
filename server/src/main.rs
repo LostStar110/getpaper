@@ -10,6 +10,7 @@ mod models;
 mod notify;
 mod perm;
 mod subscriptions;
+mod tasks;
 mod terminal_svg;
 mod util;
 mod webhooks;
@@ -131,7 +132,7 @@ pub struct Config {
     pub smtp: Option<mail::SmtpConfig>,
 }
 
-pub const LANGUAGES: &[&str] = &["en", "it"];
+pub const LANGUAGES: &[&str] = &["en", "zh", "it"];
 pub const THEMES: &[&str] = &["system", "light", "dark"];
 pub const CONTENT_WIDTHS: &[&str] = &["normal", "wide", "full"];
 

@@ -1,5 +1,6 @@
 export default {
   'just now': 'adesso',
+  'R&D Tasks': 'Attività di ricerca',
   // preferences (Settings → Profile)
   Preferences: 'Preferenze',
   'Preferences saved': 'Preferenze salvate',

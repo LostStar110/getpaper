@@ -31,7 +31,14 @@ documents can be nested and are written in Markdown (GitHub flavoured, plus noti
 by id, urlId or full URL; collections by id, urlId or name. New documents are published by default; pass \
 publish=false to keep a private draft. Prefer update_document with append_text to add content without rewriting. \
 The API key may be valid in several workspaces: list_workspaces shows them; every tool takes an optional `workspace` \
-(name or id, default: the key's default workspace) and search_documents can search all of them with all_workspaces=true.";
+(name or id, default: the key's default workspace) and search_documents can search all of them with all_workspaces=true. \
+R&D task management tools are prefixed `task_` (task_project_list, task_create, task_list, task_get, task_assign, \
+task_decompose, task_transition, task_update_progress, task_submit_review, task_review, task_sync_development, \
+task_artifact_*, task_dashboard ...). They all return a JSON envelope {\"ok\":true,\"data\":...} or \
+{\"ok\":false,\"errorCode\":...,\"errorMessage\":...}. Lifecycle: unassigned → pending (assigned) → in_progress (start) \
+→ pending_review (submit_review) → completed (review approved) / in_progress (review rejected); pause/resume/cancel \
+are also available. Only human acceptance can complete a task. AI coding agents should call task_sync_development to \
+report sessions, progress, commits, test results and artifacts; write tools accept an optional idempotency_key.";
 
 // ---------------------------------------------------------------------------
 // transport
@@ -124,7 +131,16 @@ async fn dispatch(st: &AppState, auth: &Auth, msg: Value) -> Option<Value> {
                     Ok(t) => (t, false),
                     Err(e) => (e, true),
                 },
-                Err(e) => (e, true),
+                Err(e) => {
+                    if name.starts_with("task_") {
+                        (
+                            json!({ "ok": false, "data": null, "errorCode": "authorization_error", "errorMessage": e }).to_string(),
+                            true,
+                        )
+                    } else {
+                        (e, true)
+                    }
+                }
             };
             rpc_result(id, json!({ "content": [{ "type": "text", "text": text }], "isError": is_error }))
         }
@@ -151,6 +167,7 @@ fn tool(name: &str, title: &str, description: &str, properties: Value, required:
 /// Every tool takes an optional `workspace`; search_documents can also search all of them.
 fn tool_definitions() -> Vec<Value> {
     let mut tools = base_tool_definitions();
+    tools.extend(crate::tasks::mcp::tool_definitions());
     for t in tools.iter_mut() {
         let name = t["name"].as_str().unwrap_or("").to_string();
         if name == "list_workspaces" {
@@ -465,6 +482,9 @@ async fn resolve_workspace(st: &AppState, auth: &Auth, wanted: &str) -> Result<A
 }
 
 async fn call_tool(st: &AppState, auth: &Auth, name: &str, args: Value) -> Result<String, String> {
+    if name.starts_with("task_") {
+        return crate::tasks::mcp::call_tool(st, auth, name, args).await;
+    }
     let st_ = || State(st.clone());
     let au = || auth.clone();
     match name {

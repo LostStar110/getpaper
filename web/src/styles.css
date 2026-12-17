@@ -974,6 +974,31 @@ body.resizing-sidebar {
   max-width: 880px;
   margin: 0 auto;
 }
+/* Compact header for dense work pages (task module). */
+.scene.scene-compact .scene-header {
+  min-height: 44px;
+  padding: 5px 16px 5px 20px;
+}
+/* Fill mode: the page never scrolls as a whole; only designated inner blocks do. */
+.scene.scene-fill {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+.scene.scene-fill > .scene-header {
+  flex-shrink: 0;
+}
+.scene.scene-fill > .scene-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 14px;
+}
+/* Bare pages (task module) draw their own title row, so give it some top air. */
+.scene.scene-fill.scene-bare > .scene-content {
+  padding-top: 18px;
+}
 .page-title {
   font-size: 2.2em;
   font-weight: 700;

@@ -17,6 +17,7 @@ import {
   Check,
   Building2,
   Globe,
+  ClipboardList,
 } from 'lucide-react';
 import { api, collectionUrl, docUrl, formatDate } from '../api';
 import { useApp } from '../store';
@@ -827,6 +828,9 @@ export default function Sidebar() {
           </SidebarLink>
           <SidebarLink to="/search" icon={<Search size={18} />}>
             {t('Search')}
+          </SidebarLink>
+          <SidebarLink to="/tasks" icon={<ClipboardList size={18} />}>
+            {t('R&D Tasks')}
           </SidebarLink>
           <Notifications />
           {canWrite && (

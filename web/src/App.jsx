@@ -14,6 +14,9 @@ import CollectionPage from './pages/Collection';
 import DocumentPage from './pages/Document';
 import { Drafts, Archive, Trash } from './pages/Lists';
 import Templates from './pages/Templates';
+import TaskDetailPage from './pages/TaskDetail';
+import TaskFormPage from './pages/TaskForm';
+import { TaskWorkbench, TaskList, TaskBoard, TaskReview, TaskStats } from './pages/Tasks';
 import Settings from './pages/Settings';
 import NoWorkspace from './pages/NoWorkspace';
 import { Spinner } from './components/ui';
@@ -88,6 +91,14 @@ function AuthenticatedApp() {
           <Route path="/settings/templates" element={<Templates />} />
           <Route path="/collection/:id" element={<CollectionPage />} />
           <Route path="/doc/:id" element={<DocumentPage />} />
+          <Route path="/tasks" element={<TaskWorkbench />} />
+          <Route path="/tasks/all" element={<TaskList />} />
+          <Route path="/tasks/board" element={<TaskBoard />} />
+          <Route path="/tasks/review" element={<TaskReview />} />
+          <Route path="/tasks/stats" element={<TaskStats />} />
+          <Route path="/tasks/new" element={<TaskFormPage />} />
+          <Route path="/tasks/:id" element={<TaskDetailPage />} />
+          <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
           <Route path="/settings" element={<Navigate to="/settings/profile" replace />} />
           <Route path="/settings/:section" element={<Settings />} />
           <Route path="*" element={<div className="centered-page">{t('Page not found')}</div>} />
